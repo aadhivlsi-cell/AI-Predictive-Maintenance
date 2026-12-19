@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PredictiveMaintenanceTelemetry",
+  "type": "object",
+  "required": ["device_id", "rms_g", "peak_g", "crest_factor", "kurtosis", "peak_freq_hz", "temp_c", "anomaly_score", "status"],
+  "properties": {
+    "device_id": { "type": "string" },
+    "rms_g": { "type": "number" },
+    "peak_g": { "type": "number" },
+    "crest_factor": { "type": "number" },
+    "kurtosis": { "type": "number" },
+    "peak_freq_hz": { "type": "number" },
+    "temp_c": { "type": "number" },
+    "anomaly_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "status": { "type": "string", "enum": ["NORMAL", "WARNING", "CRITICAL"] }
+  }
+}

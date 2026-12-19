@@ -1,0 +1,19 @@
+Wiring Guide - ESP32 Predictive Maintenance Device
+==================================================
+
+1. MPU6050 (I2C) -> ESP32
+   - VCC  -> 3.3V
+   - GND  -> GND
+   - SDA  -> GPIO 21
+   - SCL  -> GPIO 22
+
+2. DS18B20 (OneWire) -> ESP32
+   - VCC  -> 3.3V
+   - GND  -> GND
+   - DATA -> GPIO 4 (with 4.7k Ohm pull-up resistor to 3.3V)
+
+3. Status Indicators -> ESP32
+   - Green LED (NORMAL)   -> GPIO 25 (via 220 Ohm resistor to GND)
+   - Yellow LED (WARNING) -> GPIO 26 (via 220 Ohm resistor to GND)
+   - Red LED (CRITICAL)   -> GPIO 27 (via 220 Ohm resistor to GND)
+   - Active Buzzer        -> GPIO 14 (to GND)

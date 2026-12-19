@@ -1,0 +1,9 @@
+Item,Component,Specification,Quantity,Unit_Cost_INR,Notes
+1,ESP32 DevKit V1,Dual-core Wi-Fi/BLE MCU,1,450,Main Edge AI controller
+2,MPU6050,6-Axis Accelerometer & Gyroscope (I2C),1,150,Vibration sensing
+3,DS18B20,Waterproof Temperature Probe (OneWire),1,120,Bearing/motor thermal monitoring
+4,4.7k Ohm Resistor,1/4W Pull-up Resistor,1,5,DS18B20 data line pull-up
+5,LEDs (Green/Yellow/Red),5mm Indicator LEDs + 220 Ohm resistors,3,15,Local status indicators
+6,Active Buzzer,5V Piezo Buzzer,1,25,Critical fault alert
+7,Buck Converter,LM2596 (12V/24V to 5V),1,120,Vehicle power regulation
+8,IP65 Enclosure,ABS Waterproof Project Box,1,250,Field-ready mounting
