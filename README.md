@@ -1,6 +1,14 @@
-# AI-Enabled Predictive Maintenance Device for Transportation Systems
+# Predictive maintenance on ESP32
 
-Complete project build package containing ESP32 firmware, Edge AI training & C-header export scripts, MQTT/dashboard telemetry tools, and hardware documentation.
+**Vibration analysis · Python · MQTT**
+
+Explore whether changes in vibration and temperature can flag unusual machine behavior. Trace a reading from RMS acceleration and peak frequency to a device anomaly score.
+
+[Telemetry fields](dashboard/telemetry_schema.json) · [Training script](edge_ai_model/train_model.py) · [Firmware](firmware/esp32_predictive_maintenance.ino)
+
+The included generator produces synthetic data. Evaluate with separate measurements from your machine before interpreting scores as evidence of a fault.
+
+Use a private MQTT broker for your experiments. Keep real credentials and identifying telemetry out of commits.
 
 ## Directory Structure
 ```
@@ -50,3 +58,7 @@ This trains a lightweight anomaly detector on synthetic vibration (RMS, Peak, Ku
 python dashboard/mqtt_subscriber.py
 ```
 Listens to the MQTT topic `transport/pdm/telemetry` and logs real-time health status (`NORMAL`, `WARNING`, `CRITICAL`) and sensor metrics.
+
+## Try your own version
+
+Compare two operating speeds and document how the crest factor changes. Fork the repository to experiment and open an issue with your findings. If this guide helped you build the project, a star helps others find it.
