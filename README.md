@@ -1,10 +1,10 @@
-# Predictive maintenance on ESP32
+# ESP32 predictive maintenance with vibration analysis
 
 **Vibration analysis · Python · MQTT**
 
-Explore whether changes in vibration and temperature can flag unusual machine behavior. Trace a reading from RMS acceleration and peak frequency to a device anomaly score.
+Explore vibration and temperature features with an ESP32, MPU6050, Python training scripts and MQTT telemetry.
 
-[Telemetry fields](dashboard/telemetry_schema.json) · [Training script](edge_ai_model/train_model.py) · [Firmware](firmware/esp32_predictive_maintenance.ino)
+[Project guide](https://aadhivlsi-cell.github.io/projects/esp32-predictive-maintenance.html) · [Source code](firmware/esp32_predictive_maintenance.ino) · [Telemetry schema](dashboard/telemetry_schema.json)
 
 The included generator produces synthetic data. Evaluate with separate measurements from your machine before interpreting scores as evidence of a fault.
 
@@ -58,6 +58,10 @@ This trains a lightweight anomaly detector on synthetic vibration (RMS, Peak, Ku
 python dashboard/mqtt_subscriber.py
 ```
 Listens to the MQTT topic `transport/pdm/telemetry` and logs real-time health status (`NORMAL`, `WARNING`, `CRITICAL`) and sensor metrics.
+
+## What changes when a motor starts vibrating differently?
+
+Peak acceleration captures the largest movement, while RMS describes the overall vibration level. The crest factor compares the two. The firmware also reports a dominant frequency and an anomaly score.
 
 ## Try your own version
 
